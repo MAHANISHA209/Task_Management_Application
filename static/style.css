@@ -1,0 +1,72 @@
+:root { --ink:#18233b; --muted:#718096; --line:#e7ebf2; --blue:#4263eb; --bg:#f5f7fb; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,Segoe UI,Arial,sans-serif; }
+.topbar { height:68px; padding:0 max(5%, calc((100% - 1080px)/2)); background:#fff; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; }
+.brand { color:var(--blue); font-size:22px; font-weight:800; text-decoration:none; letter-spacing:-.5px; }
+.nav-right { display:flex; align-items:center; gap:18px; color:var(--muted); font-size:14px; }
+.logout { color:var(--blue); text-decoration:none; font-weight:700; }
+.container { width:min(1080px,90%); margin:42px auto 70px; }
+h1 { margin:5px 0 8px; font-size:32px; letter-spacing:-1px; }
+h2 { margin:0 0 18px; font-size:19px; }
+h3 { margin:0 0 8px; }
+p { line-height:1.5; }
+.muted { color:var(--muted); }
+.eyebrow { color:var(--blue); font-size:11px; font-weight:800; letter-spacing:1.5px; margin:0; }
+.auth-card { width:min(430px,100%); margin:45px auto; background:#fff; padding:38px; border:1px solid var(--line); border-radius:18px; box-shadow:0 12px 35px #26365a0b; }
+.auth-card form { display:grid; gap:10px; margin-top:25px; }
+label { font-size:13px; font-weight:700; margin-top:5px; }
+input, select { min-width:0; padding:12px 13px; border:1px solid #dce2ec; border-radius:9px; font:inherit; background:#fff; color:var(--ink); }
+input:focus, select:focus { outline:2px solid #dbe4ff; border-color:var(--blue); }
+button { border:0; border-radius:9px; padding:11px 16px; font-weight:700; cursor:pointer; font:inherit; }
+.primary { background:var(--blue); color:white; }
+.primary:hover { background:#304fd0; }
+.full { width:100%; margin-top:12px; }
+.switch { text-align:center; font-size:14px; margin:22px 0 0; color:var(--muted); }
+a { color:var(--blue); }
+.welcome { margin-bottom:25px; }
+.stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:25px 0; }
+.stat, .panel, .task-card, .empty { background:#fff; border:1px solid var(--line); border-radius:13px; }
+.stat { padding:18px 20px; }
+.stat span { display:block; color:var(--muted); font-size:13px; }
+.stat strong { display:block; font-size:28px; margin-top:8px; }
+.panel { padding:22px; }
+.task-form { display:grid; grid-template-columns:1.1fr 1.5fr 1fr auto; gap:10px; }
+.task-section { margin-top:30px; }
+.section-heading { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.section-heading h2 { margin:0; }
+.task-list { display:grid; gap:13px; }
+.task-card { padding:18px; }
+.edit-form { display:flex; justify-content:space-between; gap:15px; }
+.task-main { flex:1; display:grid; gap:8px; }
+.title-input { border:0; padding:5px 0; font-weight:750; font-size:16px; }
+.description-input { border:0; padding:5px 0; color:var(--muted); font-size:13px; }
+.task-controls { display:flex; align-items:center; gap:8px; }
+.task-controls input, .task-controls select { max-width:145px; padding:9px; font-size:12px; }
+.secondary { background:#edf1ff; color:var(--blue); }
+.task-footer { display:flex; align-items:center; gap:15px; margin-top:13px; padding-top:12px; border-top:1px solid var(--line); }
+.status { font-size:11px; font-weight:800; border-radius:20px; padding:5px 9px; background:#f1f3f7; }
+.status-in-progress { background:#fff4d6; color:#956500; }
+.status-completed { background:#e2f8ec; color:#16834a; }
+.due { color:var(--muted); font-size:12px; flex:1; }
+.delete { background:#fff0f0; color:#c33b3b; padding:7px 11px; font-size:12px; }
+.empty { text-align:center; padding:38px; }
+.flash { padding:12px 15px; border-radius:9px; margin-bottom:16px; font-size:14px; }
+.flash.success { background:#e6f8ed; color:#187544; }
+.flash.error { background:#fff0f0; color:#b83232; }
+@media(max-width:760px) {
+  .stats { grid-template-columns:repeat(2,1fr); }
+  .task-form { grid-template-columns:1fr; }
+  .edit-form { flex-direction:column; }
+  .task-controls { flex-wrap:wrap; }
+  .task-controls input, .task-controls select { flex:1; max-width:none; }
+  .auth-card { padding:27px; }
+  h1 { font-size:27px; }
+}
+@media(max-width:420px) {
+  .container { width:92%; margin-top:25px; }
+  .topbar { padding:0 4%; }
+  .nav-right { gap:9px; font-size:12px; }
+  .stats { gap:9px; }
+  .stat { padding:14px; }
+  .stat strong { font-size:24px; }
+}

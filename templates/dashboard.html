@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | TaskFlow{% endblock %}
+{% block content %}
+<section class="welcome">
+  <div>
+    <p class="eyebrow">YOUR WORKSPACE</p>
+    <h1>Task Dashboard</h1>
+    <p class="muted">Plan your day, one task at a time.</p>
+  </div>
+</section>
+<section class="stats">
+  <div class="stat"><span>Total tasks</span><strong>{{ counts.total }}</strong></div>
+  <div class="stat"><span>Pending</span><strong>{{ counts.pending }}</strong></div>
+  <div class="stat"><span>In progress</span><strong>{{ counts.progress }}</strong></div>
+  <div class="stat"><span>Completed</span><strong>{{ counts.completed }}</strong></div>
+</section>
+<section class="panel">
+  <h2>Add a task</h2>
+  <form class="task-form" method="POST" action="{{ url_for('add_task') }}">
+    <input name="title" required placeholder="Task title">
+    <input name="description" placeholder="Short description">
+    <input type="date" name="due_date" aria-label="Due date">
+    <button class="primary" type="submit">+ Add task</button>
+  </form>
+</section>
+<section class="task-section">
+  <div class="section-heading">
+    <h2>Your tasks</h2><span class="muted">{{ tasks|length }} task(s)</span>
+  </div>
+  {% if tasks %}
+    <div class="task-list">
+      {% for task in tasks %}
+      <article class="task-card">
+        <form method="POST" action="{{ url_for('update_task', task_id=task.id) }}" class="edit-form">
+          <div class="task-main">
+            <input class="title-input" name="title" value="{{ task.title }}" required aria-label="Task title">
+            <input class="description-input" name="description" value="{{ task.description }}" placeholder="Description" aria-label="Description">
+          </div>
+          <div class="task-controls">
+            <input type="date" name="due_date" value="{{ task.due_date }}" aria-label="Due date">
+            <select name="status" aria-label="Task status">
+              {% for status in ['Pending', 'In Progress', 'Completed'] %}
+                <option value="{{ status }}" {% if task.status == status %}selected{% endif %}>{{ status }}</option>
+              {% endfor %}
+            </select>
+            <button class="secondary" type="submit">Save</button>
+          </div>
+        </form>
+        <div class="task-footer">
+          <span class="status status-{{ task.status|lower|replace(' ', '-') }}">{{ task.status }}</span>
+          <span class="due">Due: {{ task.due_date if task.due_date else 'Not set' }}</span>
+          <form method="POST" action="{{ url_for('delete_task', task_id=task.id) }}" onsubmit="return confirm('Delete this task?')">
+            <button class="delete" type="submit">Delete</button>
+          </form>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">
+      <h3>No tasks yet</h3>
+      <p class="muted">Add your first task using the form above.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
