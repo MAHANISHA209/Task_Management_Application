@@ -20,3 +20,4 @@ A responsive Flask task manager with user registration, login, and task CRUD.
 ## Deployment
 For Render, use build command `pip install -r requirements.txt` and start command `gunicorn app:app`.
 Set a secure `SECRET_KEY` environment variable and update `app.py` to read it before public deployment.
+URL:https://task-management-application-1-gzqa.onrender.com
